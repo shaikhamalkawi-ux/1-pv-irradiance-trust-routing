@@ -1,3 +1,9 @@
+# PV sensor alerts | Equal-budget audit
+
+[Interactive calculator](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/)
+
+Python 3, no dependencies. Run python audit.py for the six AC5 Table VI operating points and numerical checks, python overlap.py for the displacement bounds, and python workload.py to write workload.csv across prevalence scenarios. Rates are conditional on the archived Qatar matched sample. Reanalysis only. No raw telemetry, named event logs or individual predictions are included. The earlier scope below describes the original project.
+
 # PV Irradiance Trust Routing
 
 Companion repository for the conference manuscript **Sensor-Specific Trust and Operating-Point Transfer in Redundant PV Irradiance Measurements**.
@@ -32,5 +38,5 @@ Candidate external pair: primary and secondary global-horizontal CMP22 pyranomet
 - `external_data/` SRRL provenance and download records
 - `restricted_data/` Qatar-data/event-registry boundary
 
-## Status
+## Historical status
 Public research companion. Manuscript authorship/affiliations will be synchronized after collaborator confirmation.
