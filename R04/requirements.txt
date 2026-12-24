@@ -1,0 +1,4 @@
+pandas==2.2.3
+numpy==2.3.5
+pvlib==0.16.2
+matplotlib
