@@ -1,0 +1,4 @@
+# R03 · Irradiance queue audit
+Python 3, standard library. Run python collect.py then python panel.py from this directory. The collection attempts 96 NOAA SURFRAD station-days. Expect six missing SLV dates (July to December) and two short files (BON day 167, FPK day 258). Compare hashes with the archived panel.csv before replacing results. Use a clean raw directory. The Drive package includes the downloaded inputs for offline use.
+Each row is a positive daily queue for a GHI floor and budget percent. n counts minutes, k slots, d displaced flags. lo and hi are the six-band limits. open100 splits beyond 500 too. adaptive uses the two score cutoffs, cross reports their ratio rounded after classification. ties marks a cutoff tie. The results are descriptive, with repeated use of minutes across scenarios. No owner-controlled Qatar measurements are distributed.
+Source https://gml.noaa.gov/aftp/data/radiation/surfrad/
