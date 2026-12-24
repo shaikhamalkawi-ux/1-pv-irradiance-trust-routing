@@ -1,0 +1,11 @@
+# R04 — Independent BSRN validation and coarsened-threshold certificate
+Project 131c PV Qater Henok; prior release R03 remains unchanged.
+Primary sample: NOAA 88 station-days (8 stations); BSRN 244 positive-budget days (Cabauw, KNMI, and Izaña, AEMET; 8 monthly files). At 10% daily quota and GHI ≥50 W/m², 13,910 of 19,867 slots were replaced. No fault labels or raw Qatar data are available. BSRN raw data are not redistributed; download from original DOI endpoints under BSRN conditions.
+- Install requirements: `python -m pip install -r requirements.txt`
+- For NOAA inputs, retain the R03 raw directory or execute `python ../R03/collect.py` from this directory (in the complete archive, `python collect.py` is available).
+- Run `python fetch_bsrn.py` and compare file SHA-256 to bsrn_manifest.csv. Each monthly DOI and credit is listed there. Conditions: https://bsrn.awi.de/data/conditions-of-data-release/
+- Run `python r04.py`; outputs r04_results.csv, coverage.csv, bsrn_manifest.csv, timing.csv. Timing offsets change calculated solar zenith, not the observed irradiance.
+- Run `python verify_brackets.py` (43,416 exact positive cutoff pairs, 130,248 bracket checks); `python summary.py`; `python plots.py`; `python build_app.py`. Open docs/index.html. The GitHub Pages deployment uses main/docs/index.html; the offline copy works without network.
+- r04_results.csv: n eligible minutes, k selected slots, d observed removals, fixed/upper six-band Fréchet limits, adaptive exact count, cross threshold ratio (rounded display), l/u columns bracket lower/upper bounds at widths 10,25,50,100 W/m². Only nonzero queue sizes are included. Each date is a separate queue; repeated scenarios reuse data.
+- BSRN monthly coverage includes one missing minute (Izaña January); available rows are retained. NOAA excludes incomplete days using the inherited R03 protocol. Different networks and years prevent causal comparisons.
+Source: https://gml.noaa.gov/aftp/data/radiation/surfrad/ and DOI links in manifest. The code and derived numerical outputs are public; third-party raw data remain governed by their source conditions. Upon publication the manuscript should be sent to the BSRN data originators or WRMC.
