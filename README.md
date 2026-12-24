@@ -1,5 +1,7 @@
 # PV sensor alerts | Equal-budget audit
 
+**R03** · [Station and season explorer](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/index.html?v=R03) · [Data, collector and experiments](R03/) · Run `python exact.py` inside R03 for 19,683 rational checks. Eight stations, 88 complete station-days. The NOAA experiment measures queue turnover without fault labels.
+
 [Interactive calculator](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/)
 
 Python 3, no dependencies. Run python audit.py for the six AC5 Table VI operating points and numerical checks, python overlap.py for the displacement bounds, and python workload.py to write workload.csv across prevalence scenarios. Rates are conditional on the archived Qatar matched sample. Reanalysis only. No raw telemetry, named event logs or individual predictions are included. The earlier scope below describes the original project.
