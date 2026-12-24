@@ -1,0 +1,1 @@
+PASS: 781 legacy checks, 2,894 adaptive counts, 11,576 rounded bracket containments and primary totals. Downloaded BSRN hashes checked if present.
