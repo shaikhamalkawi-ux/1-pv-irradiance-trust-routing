@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PV sensor alert audit · R04</title>
+<style>
+:root{color-scheme:light;--ink:#17314b;--muted:#526a7d;--accent:#00796b;--border:#d7e3ed;--bg:#eef3f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px}header{padding:30px 0 15px}h1{font-size:clamp(31px,5vw,51px);line-height:1.05;margin:12px 0}h2{font-size:1.45rem;margin-top:0}h3{font-size:1.05rem}p{margin:.6em 0}a{color:#006d68;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:16px}small{color:var(--muted)}section{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 5px 20px #254e7b08}#filters,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}label{display:block;font-size:13px;font-weight:600}select,input[type=number],button{font:inherit;color:var(--ink);border:1px solid #a9bdce;border-radius:9px;background:white;padding:9px;width:100%;margin-top:4px}button{background:#006c63;color:white;font-weight:600;cursor:pointer;width:auto;margin-right:5px}button.secondary{background:white;color:var(--ink)}button:disabled{opacity:.5;cursor:not-allowed}.cards{margin:24px 0}.cards div{background:#f2f7fa;padding:14px;border-radius:12px}.cards b{display:block;font-size:1.65rem;color:var(--ink)}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}th:first-child,td:first-child{text-align:left}.track{height:28px;background:#e4edf3;border-radius:6px;position:relative;margin:28px 5px 12px}.interval{position:absolute;top:1px;bottom:1px;background:#54c4ad;border:2px solid #00796b;border-radius:3px;min-width:2px}.needle{position:absolute;top:-6px;bottom:-6px;width:3px;background:#19354a}.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.status{padding:10px;border-radius:8px;background:#e2f3f0}details{margin-top:18px}summary{cursor:pointer;font-weight:600}input[type=range]{width:100%;accent-color:var(--accent)}svg{max-width:100%;background:#113443;border-radius:10px}#qatar output{font-weight:700;color:var(--accent)}footer{padding:12px 0 40px;color:var(--muted)}@media(max-width:600px){main{padding:12px}section{padding:16px}.cards{grid-template-columns:repeat(2,1fr)}#filters{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:6px}}
+</style></head><body><main>
+<header><small>PHOTOVOLTAIC MONITORING • RESEARCH VERSION R04</small><h1>PV sensor alert audit</h1><p>Measure which review slots are replaced when the scoring policy changes, and what grouped counts can certify.</p>
+<nav><a href="#field">Independent station data</a><a href="#qatar">Qatar fuzzy-policy comparison</a><a href="#sources">Sources and code</a></nav></header>
+<section id="field"><h2>Independent station experiment</h2><p>NOAA SURFRAD and BSRN. Absolute irradiance closure error versus the error divided by GHI; same daily queue size.</p>
+<div id="filters"><label>Network<select id="network"><option value="">Both networks</option><option>NOAA</option><option>BSRN</option></select></label>
+<label>Station<select id="station"></select></label>
+<label>Season<select id="season"><option value="">All seasons</option><option>DJF</option><option>MAM</option><option>JJA</option><option>SON</option></select></label>
+<label>Min GHI (W/m²)<select id="floor"><option>50</option><option>100</option><option>200</option></select></label>
+<label>Daily budget (%)<select id="budget"><option>5</option><option selected>10</option><option>20</option></select></label>
+<label>Cut bracket (W/m²)<select id="width"><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
+<label>Max tolerated turnover (%)<input id="tolerance" type="number" min="0" max="100" value="50"></label></div>
+<div id="view" aria-live="polite"></div>
+<button id="reset" class="secondary">Reset filters</button><button id="export">Export grouped CSV</button>
+<details><summary>How to interpret the certificate</summary><p>Exact removals are the observed differences from timestamp matching. A cut bracket contains the ratio of the two score thresholds. Only records inside the bracket can have unresolved overlap. The green interval is the guaranteed range from counts, and the dark marker is the measured share. The tolerance verdict uses the whole selected sample; it is not a recommended operational limit. Rates divide total removed slots by total slots, so days with larger queues have more weight.</p><p>DJF = Dec–Feb; MAM = Mar–May; JJA = Jun–Aug; SON = Sep–Nov. The archives differ in years, weather, instruments and screening; these are observed queue changes, not confirmed fault detection. Empty selections have no eligible queues.</p></details>
+</section>
+<div id="qatar">
+QATARBLOCK
+</div>
+<section id="sources"><h2>Sources and reproducibility</h2>
+<ul><li><a href="https://gml.noaa.gov/grad/surfrad/">NOAA SURFRAD network</a> — 8 stations, 2016 sampled days.</li><li><a href="https://doi.org/10.1594/PANGAEA.940531">Cabauw, KNMI BSRN series</a> — four 2020 months.</li><li><a href="https://doi.org/10.1594/PANGAEA.968676">Izaña, AEMET BSRN series</a> — four 2016 months.</li><li><a href="https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/main/R04">R04 experiments, DOI manifest, counts and verification code</a>.</li><li><a href="https://bsrn.awi.de/data/conditions-of-data-release/">BSRN conditions of data release</a>.</li></ul>
+<small>BSRN raw readings are obtained from the original archive; this application distributes derived counts. Qatar raw event files remain owner-controlled.</small></section>
+<footer>Research tool for policy comparison. No live alerts, fault diagnosis or sensor substitution are performed.</footer></main>
+<script>
+(()=>{
+const data=DATASET;
+const sites={bon:'Bondville',dra:'Desert Rock',fpk:'Fort Peck',gwn:'Goodwin Creek',psu:'Penn State',slv:'Alamosa',sxf:'Sioux Falls',tbl:'Table Mountain',cab:'Cabauw',iza:'Izaña'};
+const el=id=>document.getElementById(id);
+const headers=['network','site','season','floor','pct','days','n','k','d','fixed','l10','u10','l25','u25','l50','u50','l100','u100'];
+const sum=(rows,key)=>rows.reduce((a,r)=>a+r[headers.indexOf(key)],0), pc=(x,n)=>n?(100*x/n).toFixed(2)+'%':'—';
+function setStations(){const old=el('station').value,net=el('network').value;el('station').replaceChildren(new Option('All sites',''));for(const [s,name] of Object.entries(sites))if(!net||data.some(r=>r[0]==net&&r[1]==s))el('station').add(new Option(name,s));if(Array.from(el('station').options).some(o=>o.value===old))el('station').value=old}
+function draw(){
+ const w=el('width').value,t=Math.max(0,Math.min(100,Number(el('tolerance').value)||0));
+ const rows=data.filter(r=>(!el('network').value||r[0]==el('network').value)&&(!el('station').value||r[1]==el('station').value)&&(!el('season').value||r[2]==el('season').value)&&r[3]==el('floor').value&&r[4]==el('budget').value);
+ const k=sum(rows,'k'),d=sum(rows,'d'),l=sum(rows,'l'+w),u=sum(rows,'u'+w);
+ el('export').disabled=!k;
+ if(!k){el('view').innerHTML='<p class="status">No eligible queues. Try another station or season.</p>';return}
+ const lp=l/k*100,up=u/k*100,dp=d/k*100;
+ const verdict=lp>t?'Certified above tolerance':up<=t?'Certified within tolerance':'Unresolved at this bracket width';
+ function table(key,labels){return '<div class="scroll"><table><thead><tr><th>'+key+'</th><th>Days</th><th>Slots</th><th>Removed</th><th>Rate</th><th>Certified rate range</th></tr></thead><tbody>'+Object.entries(labels).map(([id,label])=>{const z=rows.filter(r=>r[headers.indexOf(key)]===id),q=sum(z,'k');if(!q)return '';return '<tr><td>'+label+'</td><td>'+sum(z,'days')+'</td><td>'+q+'</td><td>'+sum(z,'d')+'</td><td>'+pc(sum(z,'d'),q)+'</td><td>'+pc(sum(z,'l'+w),q)+' – '+pc(sum(z,'u'+w),q)+'</td></tr>'}).join('')+'</tbody></table></div>'}
+ el('view').innerHTML='<div class="cards">'+[['Station-days',sum(rows,'days')],['Eligible minutes',sum(rows,'n').toLocaleString('en-US')],['Review slots',k.toLocaleString('en-US')],['Replaced slots',pc(d,k)]].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('')+'</div><h3>Count certificate at '+w+' W/m²</h3><p><b>'+l.toLocaleString('en-US')+'–'+u.toLocaleString('en-US')+'</b> possible removals; observed '+d.toLocaleString('en-US')+' ('+pc(d,k)+').</p><div class="track" role="img" aria-label="Guaranteed range '+pc(l,k)+' to '+pc(u,k)+'; observed '+pc(d,k)+'"><div class="interval" style="left:'+lp+'%;width:'+(up-lp)+'%"></div><div class="needle" style="left:'+dp+'%"></div></div><div class="axis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><p class="status"><b>'+verdict+'</b> ('+t+'% maximum). Interval width: '+pc(u-l,k)+' of review slots.</p><h3>By station</h3>'+table('site',sites)+'<h3>By season</h3>'+table('season',{DJF:'Winter',MAM:'Spring',JJA:'Summer',SON:'Autumn'});
+ el('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([headers.join(',')+'\n'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='PV_R04_grouped.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+}
+el('network').onchange=()=>{setStations();draw()};for(const id of ['station','season','floor','budget','width','tolerance'])el(id).onchange=draw;
+el('reset').onclick=()=>{el('network').value='';setStations();el('station').value='';el('season').value='';el('floor').value='50';el('budget').value='10';el('width').value='10';el('tolerance').value=50;draw()};setStations();draw()
+})()
+</script></body></html>
