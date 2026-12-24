@@ -1,5 +1,7 @@
 # PV sensor alerts | Equal-budget audit
 
+**R04** · [Two-network app](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/?v=R04) · [Independent BSRN validation and rounded-cut certificate](R04/) · Ten stations, 332 primary station-days, 2,894 scenarios.
+
 **R03** · [Station and season explorer](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/index.html?v=R03) · [Data, collector and experiments](R03/) · Run `python exact.py` inside R03 for 19,683 rational checks. Eight stations, 88 complete station-days. The NOAA experiment measures queue turnover without fault labels.
 
 [Interactive calculator](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/)
