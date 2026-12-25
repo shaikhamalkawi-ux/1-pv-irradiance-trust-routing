@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('docs/r05.html','utf8'),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const els={};const values={sample:'temporal_test|cab',season:'All',floor:'50',budget:'10',n:'100',a:'10',b:'10',i:''};
+const doc={getElementById(id){return els[id]??=( {value:values[id]??'',innerHTML:'',textContent:'',events:{},addEventListener(e,fn){this.events[e]=fn}})}};
+vm.runInNewContext(script,{document:doc});
+assert(els.results.innerHTML.includes('60.74%'));els.example.events.click();
+assert(els.exampleSource.textContent.includes('Actual day'));
+assert(els.certificate.innerHTML.includes('Width 0'));
+els.boundary.events.click();assert(els.certificate.innerHTML.includes('6–6')&&els.certificate.innerHTML.includes('Exact loss<strong>6'));
+els.i.value='0';els.i.events.input();assert(els.certificate.innerHTML.includes('infeasible'));
+els.sample.value='spatial_test|gob';els.sample.events.change();assert(els.results.innerHTML.includes('83.24%'));
+els.season.value='DJF';els.season.events.change();assert(els.results.innerHTML.includes('No eligible'));
+console.log('PASS app JS: real numeric row, actual-day certificate, boundary, invalid intersection, filters and empty state; DOM mock (not browser layout)');
