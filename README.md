@@ -1,5 +1,7 @@
 # PV sensor alerts | Equal-budget audit
 
+**R06** · [Availability-aware public calculator](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r06.html) · [Generic audit code and synthetic tests](R06/). Private field results are for author review pending data-owner clearance; no field records or private results are distributed.
+
 **R05** · [Temporal and episode-continuity app](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r05.html) · [Reproducible audit](R05/) · Cabauw 2018/2019 and Tamanrasset/Gobabeb; 29 monthly files. Queue-continuity runs are not fault episodes.
 
 **R04** · [Two-network app](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/?v=R04) · [Independent BSRN validation and rounded-cut certificate](R04/) · Ten stations, 332 primary station-days, 2,894 scenarios.
