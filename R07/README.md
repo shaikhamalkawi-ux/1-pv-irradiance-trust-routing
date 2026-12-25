@@ -1,0 +1,3 @@
+# R07 measurement-support decision audit
+
+Generic, author-created code and synthetic tests only. No restricted field records or derived Qatar/DKASC results are published. Run `python test_support.py` with NumPy and SciPy; run `node test_app.js ../r07.html` from this directory. The fixed-count envelope uses count-preserving independent row membership. The shared gain sweep uses a single gain and permits varying row count. The MILP checks a common support for all candidate-versus-rival comparisons. These support envelopes are not confidence intervals, and discordant sensor masks are not fault labels.
