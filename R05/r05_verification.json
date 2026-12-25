@@ -1,0 +1,66 @@
+{
+  "exhaustive_queue_pairs": 87380,
+  "hypergeometric_checks": 45525,
+  "qatar": {
+    "listed": {
+      "n": 4867,
+      "lower_count": 1840,
+      "center_count": 3535,
+      "intersection_range": [
+        508,
+        1840
+      ],
+      "lower_to_center_removed_range": [
+        0,
+        1332
+      ],
+      "center_to_lower_removed_range": [
+        1695,
+        3027
+      ]
+    },
+    "comparison": {
+      "n": 11378,
+      "lower_count": 1098,
+      "center_count": 1471,
+      "intersection_range": [
+        0,
+        1098
+      ],
+      "lower_to_center_removed_range": [
+        0,
+        1098
+      ],
+      "center_to_lower_removed_range": [
+        373,
+        1471
+      ]
+    },
+    "equal_background_expected": {
+      "retention": 0.7464309993201903,
+      "expected_recall_pct": 54.214784931104845,
+      "gain_pp": 16.409155179717956,
+      "expected_displaced_flags": [
+        466.5669612508498,
+        1460.8130523453433
+      ],
+      "expected_displaced_pct": [
+        9.586335756130055,
+        30.014650757044244
+      ]
+    },
+    "equal_total_expected": {
+      "retention": 0.5868957251298442,
+      "expected_recall_pct": 42.627417060488995,
+      "gain_pp": 4.8217873091021,
+      "expected_displaced_flags": [
+        760.1118657610867,
+        1541.8569716340392
+      ],
+      "expected_displaced_pct": [
+        15.617667264456271,
+        31.679822716951698
+      ]
+    }
+  }
+}
