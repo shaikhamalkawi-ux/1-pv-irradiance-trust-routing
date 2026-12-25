@@ -1,5 +1,7 @@
 # PV sensor alerts | Equal-budget audit
 
+**R07** · [Measurement-support decision audit (Ghassan Malkawi)](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r07.html) · [Generic code and synthetic tests](R07/). New fixed-cardinality support certificate, shared-gain sweep, joint candidate feasibility and equal-budget review comparison. No restricted records or private field results are published.
+
 **R06** · [Availability-aware public calculator](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r06.html) · [Generic audit code and synthetic tests](R06/). Private field results are for author review pending data-owner clearance; no field records or private results are distributed.
 
 **R05** · [Temporal and episode-continuity app](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r05.html) · [Reproducible audit](R05/) · Cabauw 2018/2019 and Tamanrasset/Gobabeb; 29 monthly files. Queue-continuity runs are not fault episodes.
