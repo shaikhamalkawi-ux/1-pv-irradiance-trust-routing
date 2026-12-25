@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PV measurement and decision audit · R07</title>
+<style>html{font:16px system-ui,sans-serif;color:#15252e;background:#f2f5f6}body{max-width:1120px;margin:0 auto;padding:28px}header{background:#173b43;color:white;padding:24px 30px;border-radius:12px}h1{font-size:1.7rem;margin:0 0 8px}h2{font-size:1.15rem;margin:0 0 12px}p{line-height:1.5;margin:8px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}section{background:white;border:1px solid #cdd9dd;border-radius:10px;padding:20px}label{display:block;font-size:.9rem;font-weight:600;margin:8px 0 4px}textarea,input{box-sizing:border-box;border:1px solid #8fa5ab;border-radius:5px;padding:9px;font:inherit;width:100%}textarea{font:14px ui-monospace,monospace;min-height:132px;resize:vertical}button{background:#17695b;color:white;border:0;border-radius:5px;padding:10px 16px;font-weight:600;cursor:pointer;margin:12px 0}.out{background:#edf5f2;white-space:pre-wrap;padding:12px;border-radius:6px;font:14px ui-monospace,monospace;min-height:80px}.err{color:#a32222}small{color:#425964}a{color:#17695b}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:12px}}</style>
+<header><h1>PV measurement and decision audit</h1><p>R07 · Local, paired observations. Compare admission masks and certify the sign of a performance contrast under declared irradiance uncertainty.</p></header>
+<main><section><h2>1. Sensor admission comparison</h2><p>Enter paired GHI readings in W/m² (one timestamp per line). A blank value means missing; zero is a measured number, not proof of validity.</p><label for="sensor">GHI A, GHI B</label><textarea id="sensor">240,238
+205,190
+1000,0
+,800
+340,342
+1301,1299</textarea><button id="sensorBtn">Compare masks</button><div class="out" id="sensorOut" role="status"></div><small>Gate [200,1300) W/m². Discordance is not a fault label.</small></section>
+<section><h2>2. Paired decision certificate</h2><p>Enter GHI and A−B normalized-power contrast (percentage points) per matched observation. Synthetic example is editable.</p><label for="pairs">GHI, contrast (pp)</label><textarea id="pairs">185,-5
+195,-8
+200,2
+210,3
+310,4
+900,5
+1280,-3
+1310,-9</textarea><label for="error">Relative reading-error scenario (%)</label><input type="number" id="error" value="10" min="0" max="99" step="0.5"><button id="boundBtn">Audit decision</button><div class="out" id="boundOut" role="status"></div><small>Nominal-count envelope permits independent membership; shared gain uses one common factor, with varying support. Input remains on this device.</small></section>
+<section><h2>3. Equal-budget review queue</h2><p>Enter paired scores for identical records (e.g. mean absolute second residual and absolute mean residual). The values are assumed comparable within each score column.</p><label for="queue">Score A, score B</label><textarea id="queue">8,2
+6,6
+5,5
+4,4
+3,3
+2,1</textarea><label for="budget">Review budget (%)</label><input type="number" id="budget" min="0" max="100" value="34"><button id="queueBtn">Compare queues</button><div id="queueOut" class="out" role="status"></div><small>Stable row-order tie break. Not a sensitivity/specificity estimate.</small></section>
+<section><h2>Interpretation</h2><p><strong>Positive interval:</strong> A remains ahead under the declared support model.</p><p><strong>Negative interval:</strong> B remains ahead.</p><p><strong>Interval touches zero:</strong> abstain from guaranteed ordering. Interval endpoints describe admissible subsets, not a statistical confidence interval.</p><p>Calibration uncertainty must be justified for each instrument, and measurement approval must be checked before sharing. The sample values are synthetic; no restricted field data is embedded.</p><p><a href="https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/main/R07">Method and tests (Ghassan Malkawi)</a></p></section></main>
+<script>
+"use strict";
+const gate=x=>Number.isFinite(x)&&x>=200&&x<1300;
+function parse(s,missing=false){return s.trim().split(/\r?\n/).filter(x=>x.trim()).map((line,i)=>{let p=line.split(",");if(p.length!==2)throw Error("Expected two columns on row "+(i+1));return p.map(v=>{if(!v.trim()&&missing)return NaN;if(!v.trim()||!Number.isFinite(Number(v)))throw Error("Invalid numeric value on row "+(i+1));return Number(v)})})}
+function sensor(rows){let a=0,b=0,both=0,one=0,paired=0,pdiff=0;for(const [x,y] of rows){let u=gate(x),v=gate(y);a+=u;b+=v;both+=u&&v;one+=u!==v;if(Number.isFinite(x)&&Number.isFinite(y)){paired++;pdiff+=u!==v}}return {a,b,both,one,paired,pdiff,n:rows.length}}
+function fixed(m,o,K){if(!Number.isInteger(K)||K<=0||K<m.length||K>m.length+o.length)throw Error("Infeasible support count");let k=K-m.length,ord=o.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),low=ord.slice(0,k),high=ord.slice(ord.length-k),sum=a=>a.reduce((s,v)=>s+v,0),base=sum(m);return {lo:(base+sum(low.map(x=>x[0])))/K,hi:(base+sum(high.map(x=>x[0])))/K,low:low.map(x=>x[1]),high:high.map(x=>x[1])}}
+function shared(rows,e){let events=[],sum=0,count=0,min=Infinity,max=-Infinity,nmin=Infinity,nmax=0;for(let [g,d] of rows){if(g<=0)continue;let a=200/g-1,b=1300/g-1;if(a<=-e&&b>-e){sum+=d;count++}if(a>-e&&a<=e)events.push([a,d,1]);if(b>-e&&b<=e)events.push([b,-d,-1])}function keep(){if(count){min=Math.min(min,sum/count);max=Math.max(max,sum/count);nmin=Math.min(nmin,count);nmax=Math.max(nmax,count)}}keep();events.sort((a,b)=>a[0]-b[0]);for(let i=0;i<events.length;){let q=events[i][0];while(i<events.length&&events[i][0]===q){sum+=events[i][1];count+=events[i][2];i++}keep()}return {lo:min,hi:max,nmin,nmax}}
+function decision(rows,e){if(!Number.isFinite(e)||e<0||e>=1||rows.some(r=>r[0]<0))throw Error("Require nonnegative GHI and 0 ≤ error < 100");let nominal=rows.filter(r=>gate(r[0])),m=[],o=[];for(let [g,d] of rows){let l=g*(1-e),h=g*(1+e);if(l>=200&&h<1300)m.push(d);else if(h>=200&&l<1300)o.push(d)}let K=nominal.length;if(!K)throw Error("No nominally admitted records");return {K,m:m.length,o:o.length,mean:nominal.reduce((s,r)=>s+r[1],0)/K,fixed:fixed(m,o,K),gain:shared(rows,e)}}
+function queue(rows,p){if(!Number.isFinite(p)||p<0||p>100)throw Error("Budget must be 0–100");let k=Math.floor(rows.length*p/100),top=j=>rows.map((r,i)=>[r[j],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,k).map(x=>x[1]),a=top(0),b=new Set(top(1)),r=a.filter(i=>!b.has(i)).length;return {k,replaced:r,pct:k?100*r/k:null}}
+function fmt(x){return Number.isFinite(x)?x.toFixed(3):"n/a"}
+function render(id,f){let o=document.getElementById(id);try{o.classList.remove("err");o.textContent=f()}catch(e){o.classList.add("err");o.textContent=e.message}}
+const $=id=>document.getElementById(id);
+function runSensors(){render("sensorOut",()=>{let r=sensor(parse($("sensor").value,true));return "Rows: "+r.n+"\nA admitted: "+r.a+"   B admitted: "+r.b+"\nBoth: "+r.both+"   Discordant: "+r.one+"\nFinite paired: "+r.paired+"; paired mask discordance: "+r.pdiff})}
+function runBounds(){render("boundOut",()=>{let r=decision(parse($("pairs").value),Number($("error").value)/100),f=r.fixed,g=r.gain;return "K: "+r.K+" · mandatory: "+r.m+" · optional: "+r.o+"\nNominal: "+fmt(r.mean)+" pp\nFixed K: ["+fmt(f.lo)+", "+fmt(f.hi)+"] pp\nShared gain: ["+fmt(g.lo)+", "+fmt(g.hi)+"] pp; N "+g.nmin+"–"+g.nmax+"\nDecision: "+(f.lo>0?"A ahead":f.hi<0?"B ahead":"ABSTAIN")+"\nLower witness (optional row indices, 0-based): "+f.low.join(", ")})}
+function runQueue(){render("queueOut",()=>{let r=queue(parse($("queue").value),Number($("budget").value));return "Review slots: "+r.k+"\nReplaced selections: "+r.replaced+"\nTurnover: "+fmt(r.pct)+"%"})}
+if(typeof document!=="undefined"){$("sensorBtn").onclick=runSensors;$("boundBtn").onclick=runBounds;$("queueBtn").onclick=runQueue;runSensors();runBounds();runQueue()}
+if(typeof module!=="undefined")module.exports={parse,sensor,fixed,shared,decision,queue};
+</script></html>
