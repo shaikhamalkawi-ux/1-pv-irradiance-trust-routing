@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const inputs={},syntax=fs.readFileSync(__dirname+'/r06.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+for(const id of ['R','U','u','K','q','s','err','results','rank','lo','hi','exp','range','explain','reset'])inputs[id]={value:'',style:{},hidden:false,addEventListener(){}};
+[70,30,12,20,10,4].forEach((v,i)=>inputs[['R','U','u','K','q','s'][i]].value=String(v));
+let context={document:{getElementById:id=>inputs[id]}};vm.createContext(context);vm.runInContext(syntax,context);
+assert.equal(inputs.lo.textContent,4);assert.equal(inputs.hi.textContent,14);assert.equal(inputs.exp.textContent,'8.00');
+assert.equal(context.calc(8,0,0,4,0,3).lo,3);
+assert.throws(()=>context.calc(10,4,5,3,2,1));assert.throws(()=>context.calc(10,4,1,3,4,1));
+inputs.u.value='999';vm.runInContext('draw()',context);assert.equal(inputs.results.hidden,true);assert(inputs.err.textContent);
+console.log('R06 app: synthetic example, identified boundary, infeasible inputs and UI error state PASS');
