@@ -1,0 +1,9 @@
+pool,record,rankable,listed,score_a,score_b
+demo,01,1,1,10,0.2
+demo,02,1,0,7,0.8
+demo,03,1,1,5,0.6
+demo,04,1,0,2,0.1
+demo,05,1,0,1,0.4
+demo,06,0,0,,
+demo,07,0,1,,
+demo,08,0,1,,
