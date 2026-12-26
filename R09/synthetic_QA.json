@@ -1,0 +1,26 @@
+{
+  "seed": 20261227,
+  "cases": 480,
+  "checks": 1440,
+  "passed": 1440,
+  "failed": 0,
+  "states": {
+    "fixed": {
+      "attained": 138,
+      "open": 113,
+      "censored": 229
+    },
+    "variable": {
+      "attained": 164,
+      "open": 198,
+      "censored": 118
+    },
+    "gain": {
+      "attained": 111,
+      "open": 143,
+      "censored": 226
+    }
+  },
+  "failure_examples": [],
+  "golden_public_cases": 96
+}
