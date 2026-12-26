@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exact Robustness Frontiers for Threshold-Based Decisions under Measurement Uncertainty: A Photovoltaic Audit</title>
+<style>html{font:16px system-ui,sans-serif;color:#15252e;background:#f2f5f6}body{max-width:1120px;margin:0 auto;padding:28px}header{background:#173b43;color:white;padding:24px 30px;border-radius:12px}h1{font-size:1.7rem;margin:0 0 8px}h2{font-size:1.15rem;margin:0 0 12px}p{line-height:1.5;margin:8px 0} .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}section{background:white;border:1px solid #cdd9dd;border-radius:10px;padding:20px}label{display:block;font-size:.9rem;font-weight:600;margin:8px 0 4px}textarea,input{box-sizing:border-box;border:1px solid #8fa5ab;border-radius:5px;padding:9px;font:inherit;width:100%}textarea{font:14px ui-monospace,monospace;min-height:132px;resize:vertical}button{background:#17695b;color:white;border:0;border-radius:5px;padding:10px 16px;font-weight:600;cursor:pointer;margin:12px 0}.out{background:#edf5f2;white-space:pre-wrap;padding:12px;border-radius:6px;font:14px ui-monospace,monospace;min-height:80px}.err{color:#a32222}small{color:#425964}a{color:#17695b}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:12px}}</style>
+<header><h1>Exact Robustness Frontiers for Threshold-Based Decisions under Measurement Uncertainty: A Photovoltaic Audit</h1><p>Local, paired observations. Compare admission masks and certify the sign of a performance contrast under declared irradiance uncertainty.</p></header>
+<main><section><h2>1. Sensor admission comparison</h2><p>Enter paired GHI readings in W/m² (one timestamp per line). A blank value means missing; zero is a measured number, not proof of validity.</p><label for="sensor">GHI A, GHI B</label><textarea id="sensor">240,238
+205,190
+1000,0
+,800
+340,342
+1301,1299</textarea><button id="sensorBtn">Compare masks</button><div class="out" id="sensorOut" role="status"></div><small>Gate [200,1300) W/m². Discordance is not a fault label.</small></section>
+<section><h2>2. Paired decision certificate</h2><p>Enter GHI and A−B normalized-power contrast (percentage points) per matched observation. Synthetic example is editable.</p><label for="pairs">GHI, contrast (pp)</label><textarea id="pairs">185,-5
+195,-8
+200,2
+210,3
+310,4
+900,5
+1280,-3
+1310,-9</textarea><label for="error">Relative reading-error scenario (%)</label><input type="number" id="error" value="10" min="0" max="99" step="0.5"><button id="boundBtn">Audit decision</button><div class="out" id="boundOut" role="status"></div><small>Nominal-count envelope permits independent membership; shared gain uses one common factor, with varying support. Input remains on this device.</small></section>
+<section><h2>3. Equal-budget review queue</h2><p>Enter paired scores for identical records (e.g. mean absolute second residual and absolute mean residual). The values are assumed comparable within each score column.</p><label for="queue">Score A, score B</label><textarea id="queue">8,2
+6,6
+5,5
+4,4
+3,3
+2,1</textarea><label for="budget">Review budget (%)</label><input type="number" id="budget" min="0" max="100" value="34"><button id="queueBtn">Compare queues</button><div id="queueOut" class="out" role="status"></div><small>Stable row-order tie break. Not a sensitivity/specificity estimate.</small></section>
+<section><h2>4. Critical decision radius</h2><p>Find the first loss of a guaranteed ordering, or of a chosen fraction of the nominal advantage, under each admissible-support model.</p><label for="rPairs">GHI, A−B contrast (pp); synthetic example</label><textarea id="rPairs">185,-5
+195,-8
+200,2
+210,3
+310,4
+900,5
+1280,-3
+1310,-9</textarea><div class="fields"><div><label for="lower">Lower GHI (W/m²)</label><input id="lower" type="number" value="200" min="1"></div><div><label for="upper">Upper GHI (W/m²)</label><input id="upper" type="number" value="1300" min="2"></div><div><label for="cap">Search cap (%)</label><input id="cap" type="number" value="50" min="1" max="99"></div><div><label for="reserve">Keep nominal advantage (%)</label><input id="reserve" type="number" value="0" min="0" max="99"></div></div><button id="radiusBtn">Compute certificate</button> <button id="saveBtn" style="background:#315765">Save JSON</button><div id="radiusOut" class="out" role="status"></div><small>0% reserve tests sign only. A censored radius means no loss observed through the cap, not an infinite radius. An open endpoint is an infimum; its witness is beyond that endpoint. Input and JSON stay on your device.</small></section><section><h2>Interpretation</h2><p><strong>Positive interval:</strong> A remains ahead under the declared support model.</p><p><strong>Negative interval:</strong> B remains ahead.</p><p><strong>Interval touches zero:</strong> abstain from guaranteed ordering. Interval endpoints describe admissible subsets, not a statistical confidence interval.</p><p>Calibration uncertainty must be justified for each instrument, and measurement approval must be checked before sharing. The sample values are synthetic; no restricted field data is embedded.</p><p><a href="https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/main/R10">Method and tests (Ghassan Malkawi)</a></p></section><section style="grid-column:1/-1"><h2>5. Error–swap robustness frontier</h2><p>Keep the original number of admitted records, optionally within each fixed group. One swap removes one admitted row and adds one excluded row; two membership indicators change. Synthetic input is editable.</p><label for="frontRows">GHI, paired contrast (pp), group (optional)</label><textarea id="frontRows">180,-7,day1
+195,-5,day1
+200,2,day1
+250,3,day1
+400,4,day1
+1290,6,day2
+1300,-6,day2
+1350,-5,day2
+900,5,day2</textarea><div class="fields"><div><label for="frontL">Lower gate (W/m²)</label><input id="frontL" type="number" value="200"></div><div><label for="frontU">Upper gate (W/m²)</label><input id="frontU" type="number" value="1300"></div><div><label for="frontCap">Error cap (%)</label><input id="frontCap" type="number" value="50"></div><div><label for="frontBudget">Maximum swaps</label><input id="frontBudget" type="number" value="2" min="0" step="1"></div><div><label for="frontTarget">Required share of nominal advantage (%)</label><input id="frontTarget" type="number" value="50" min="0" max="100"></div></div><button id="frontBtn">Compute both frontiers</button> <button id="frontSave">Save JSON</button><div class="out" id="frontOut" role="status"></div><canvas id="frontPlot" width="980" height="390" style="width:100%;height:auto;max-width:980px;margin-top:12px;border:1px solid #cdd9dd;border-radius:6px"></canvas><small>Circles are finite radii (filled = attained; hollow = open); triangles at the cap mean no loss through the cap. All integer budgets when K ≤ 100; otherwise sampled budgets. Local input only. This is a deterministic support certificate, not a calibrated sensor tolerance.</small></section></main>
+<script>
+"use strict";
+const gate=x=>Number.isFinite(x)&&x>=200&&x<1300;
+function parse(s,missing=false){return s.trim().split(/\r?\n/).filter(x=>x.trim()).map((line,i)=>{let p=line.split(",");if(p.length!==2)throw Error("Expected two columns on row "+(i+1));return p.map(v=>{if(!v.trim()&&missing)return NaN;if(!v.trim()||!Number.isFinite(Number(v)))throw Error("Invalid numeric value on row "+(i+1));return Number(v)})})}
+function sensor(rows){let a=0,b=0,both=0,one=0,paired=0,pdiff=0;for(const [x,y] of rows){let u=gate(x),v=gate(y);a+=u;b+=v;both+=u&&v;one+=u!==v;if(Number.isFinite(x)&&Number.isFinite(y)){paired++;pdiff+=u!==v}}return {a,b,both,one,paired,pdiff,n:rows.length}}
+function fixed(m,o,K){if(!Number.isInteger(K)||K<=0||K<m.length||K>m.length+o.length)throw Error("Infeasible support count");let k=K-m.length,ord=o.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),low=ord.slice(0,k),high=ord.slice(ord.length-k),sum=a=>a.reduce((s,v)=>s+v,0),base=sum(m);return {lo:(base+sum(low.map(x=>x[0])))/K,hi:(base+sum(high.map(x=>x[0])))/K,low:low.map(x=>x[1]),high:high.map(x=>x[1])}}
+function shared(rows,e){let events=[],sum=0,count=0,min=Infinity,max=-Infinity,nmin=Infinity,nmax=0;for(let [g,d] of rows){if(g<=0)continue;let a=200/g-1,b=1300/g-1;if(a<=-e&&b>-e){sum+=d;count++}if(a>-e&&a<=e)events.push([a,d,1]);if(b>-e&&b<=e)events.push([b,-d,-1])}function keep(){if(count){min=Math.min(min,sum/count);max=Math.max(max,sum/count);nmin=Math.min(nmin,count);nmax=Math.max(nmax,count)}}keep();events.sort((a,b)=>a[0]-b[0]);for(let i=0;i<events.length;){let q=events[i][0];while(i<events.length&&events[i][0]===q){sum+=events[i][1];count+=events[i][2];i++}keep()}return {lo:min,hi:max,nmin,nmax}}
+function decision(rows,e){if(!Number.isFinite(e)||e<0||e>=1||rows.some(r=>r[0]<0))throw Error("Require nonnegative GHI and 0 ≤ error < 100");let nominal=rows.filter(r=>gate(r[0])),m=[],o=[];for(let [g,d] of rows){let l=g*(1-e),h=g*(1+e);if(l>=200&&h<1300)m.push(d);else if(h>=200&&l<1300)o.push(d)}let K=nominal.length;if(!K)throw Error("No nominally admitted records");return {K,m:m.length,o:o.length,mean:nominal.reduce((s,r)=>s+r[1],0)/K,fixed:fixed(m,o,K),gain:shared(rows,e)}}
+function queue(rows,p){if(!Number.isFinite(p)||p<0||p>100)throw Error("Budget must be 0–100");let k=Math.floor(rows.length*p/100),top=j=>rows.map((r,i)=>[r[j],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,k).map(x=>x[1]),a=top(0),b=new Set(top(1)),r=a.filter(i=>!b.has(i)).length;return {k,replaced:r,pct:k?100*r/k:null}}
+function fmt(x){return Number.isFinite(x)?x.toFixed(3):"n/a"}
+function render(id,f){let o=document.getElementById(id);try{o.classList.remove("err");o.textContent=f()}catch(e){o.classList.add("err");o.textContent=e.message}}
+const $=id=>document.getElementById(id);
+function runSensors(){render("sensorOut",()=>{let r=sensor(parse($("sensor").value,true));return "Rows: "+r.n+"\nA admitted: "+r.a+"   B admitted: "+r.b+"\nBoth: "+r.both+"   Discordant: "+r.one+"\nFinite paired: "+r.paired+"; paired mask discordance: "+r.pdiff})}
+function runBounds(){render("boundOut",()=>{let r=decision(parse($("pairs").value),Number($("error").value)/100),f=r.fixed,g=r.gain;return "K: "+r.K+" · mandatory: "+r.m+" · optional: "+r.o+"\nNominal: "+fmt(r.mean)+" pp\nFixed K: ["+fmt(f.lo)+", "+fmt(f.hi)+"] pp\nShared gain: ["+fmt(g.lo)+", "+fmt(g.hi)+"] pp; N "+g.nmin+"–"+g.nmax+"\nDecision: "+(f.lo>0?"A ahead":f.hi<0?"B ahead":"ABSTAIN")+"\nLower witness (optional row indices, 0-based): "+f.low.join(", ")})}
+function runQueue(){render("queueOut",()=>{let r=queue(parse($("queue").value),Number($("budget").value));return "Review slots: "+r.k+"\nReplaced selections: "+r.replaced+"\nTurnover: "+fmt(r.pct)+"%"})}
+// Original generic browser calculator; no data or network requests.
+function stableSum(values){let s=0,c=0;for(const x of values){let t=s+x;if(Math.abs(s)>=Math.abs(x))c+=(s-t)+x;else c+=(x-t)+s;s=t}return s+c}
+function criticalRadius(rows,L=200,U=1300,cap=.5,fraction=0){
+ if(!Array.isArray(rows)||!rows.length||rows.length>20000||!(0<L&&L<U&&cap>0&&cap<1&&fraction>=0&&fraction<1)||rows.some(r=>r.length!==2||!r.every(Number.isFinite)||r[0]<0))throw Error("Require 1–20,000 finite paired rows, nonnegative GHI, valid gate, 0<cap<100%, 0≤reserve<100%.");
+ let Krows=rows.filter(r=>r[0]>=L&&r[0]<U),K=Krows.length;if(!K)throw Error("No nominally admitted records.");
+ let mean=stableSum(Krows.map(r=>r[1]))/K, sign=Math.sign(mean),floor=Math.abs(mean)*fraction;
+ let q=rows.map(([g,d],i)=>({a:g?(L-g)/g:Infinity,b:g?(U-g)/g:Infinity,w:sign*d-floor,i}));
+ const witness=(ids,e,r,at,kind,gain=null)=>({radius:r,attained:at,witnessError:e,witnessGain:gain,kind,n:ids.length,orientedMean:stableSum(ids.map(x=>x.w))/ids.length+floor,indices:ids.map(x=>x.i)});
+ if(!sign){let ids=q.filter(x=>x.a<=0&&x.b>0);return {mean,K,floor,models:Object.fromEntries(["fixed","variable","gain"].map(m=>[m,witness(ids,0,0,true,m,m==="gain"?0:null)]))}}
+ const unique=xs=>[...new Set(xs)].sort((a,b)=>a-b);
+ let events=unique([0,cap,...q.flatMap(x=>[Math.abs(x.a),Math.abs(x.b)]).filter(x=>x<=cap)]);
+ function select(e,mode,right=false){let m=[],o=[];for(const x of q){if(!Number.isFinite(x.a))continue;let M=(right?-e>x.a:-e>=x.a)&&e<x.b,V=e>=x.a&&(right?-e<=x.b:-e<x.b);if(M)m.push(x);else if(V)o.push(x)}let s=o.sort((a,b)=>a.w-b.w||a.i-b.i);let ids=mode==="fixed"?m.concat(s.slice(0,K-m.length)):m.concat(s.filter(x=>x.w<0));if(mode==="variable"&&!ids.length&&s.length)ids=[s[0]];return {ids,v:ids.length?stableSum(ids.map(x=>x.w)):Infinity}}
+ function independent(mode){
+  let bad=i=>select(events[i],mode,events[i]<cap).v<=0;
+  if(!bad(events.length-1)){let t=select(cap,mode);return witness(t.ids,cap,null,null,mode)}
+  let lo=0,hi=events.length-1;while(lo<hi){let m=(lo+hi)>>1;if(bad(m))hi=m;else lo=m+1}
+  let r=events[lo],s=select(r,mode),at=s.v<=0,e=r;if(!at){e=r+(events[lo+1]-r)/2;s=select(e,mode)}
+  return witness(s.ids,e,r,at,mode);
+ }
+ function common(){
+   let initial=q.filter(x=>x.a<=-cap&&x.b>-cap),delta=new Map();
+   function add(x,t,k){let z=delta.get(t)||[0,0];z[0]+=k*x.w;z[1]+=k;delta.set(t,z)}
+   for(let x of q){if(x.a>-cap&&x.a<=cap)add(x,x.a,1);if(x.b>-cap&&x.b<=cap)add(x,x.b,-1)}
+   let vals=[-cap,...[...delta.keys()].sort((a,b)=>a-b)],s=stableSum(initial.map(x=>x.w)),n=initial.length,candidate=[],best=null,tol=1e-10*(1+stableSum(q.map(x=>Math.abs(x.w))));
+   for(let i=0;i<vals.length;i++){let l=vals[i],r=i+1<vals.length?vals[i+1]:cap;if(i){const z=delta.get(l);s+=z[0];n+=z[1]}if(!n||i<vals.length-1&&l>=r)continue;
+    if(!best||s/n<best.v)best={v:s/n,l};
+    if(s<=tol){let near,at;if(l<=0&&(r>0||i===vals.length-1&&r===0)){near=0;at=true}else if(l>=0){near=l;at=true}else{near=r;at=i===vals.length-1}candidate.push({rho:Math.abs(near),at,x:at?near:l+(r-l)/2})}
+   }
+   candidate.sort((a,b)=>a.rho-b.rho||Number(b.at)-Number(a.at));
+   for(let z of candidate){let ids=q.filter(x=>x.a<=z.x&&x.b>z.x);if(ids.length&&stableSum(ids.map(x=>x.w))<=0)return witness(ids,Math.abs(z.x),z.rho,z.at,"gain",z.x)}
+   let ids=q.filter(x=>x.a<=best.l&&x.b>best.l);return witness(ids,Math.abs(best.l),null,null,"gain",best.l)
+ }
+ return {mean,K,floor,models:{fixed:independent("fixed"),variable:independent("variable"),gain:common()}};
+}
+
+let lastCertificate=null;
+function runRadius(){render("radiusOut",()=>{lastCertificate=null;let q=criticalRadius(parse($("rPairs").value),Number($("lower").value),Number($("upper").value),Number($("cap").value)/100,Number($("reserve").value)/100);lastCertificate=q;let parts=["Nominal A−B: "+fmt(q.mean)+" pp ("+q.K+" rows)","Required oriented margin: "+fmt(q.floor)+" pp"];for(let [m,z] of Object.entries(q.models)){parts.push(m+": "+(z.radius===null?"No loss through search cap":fmt(100*z.radius)+"% "+(z.attained?"(attained)":"(open endpoint)"))+"; witness "+z.n+" rows, oriented margin "+fmt(z.orientedMean)+" pp")}return parts.join("\n")})}
+function saveRadius(){if(!lastCertificate){runRadius();if(!lastCertificate)return}let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(lastCertificate,null,2)],{type:"application/json"}));a.href=u;a.download="decision_certificate.json";a.click();URL.revokeObjectURL(u)}
+if(typeof document!=="undefined"){$("radiusBtn").onclick=runRadius;$("saveBtn").onclick=saveRadius;runRadius()}
+if(typeof document!=="undefined"){$("sensorBtn").onclick=runSensors;$("boundBtn").onclick=runBounds;$("queueBtn").onclick=runQueue;runSensors();runBounds();runQueue()}
+if(typeof module!=="undefined")module.exports={parse,sensor,fixed,shared,decision,queue,criticalRadius};
+/* Original generic, local-only implementation. A swap is one removal + one addition. */
+function fsum(xs){let s=0,c=0;for(let x of xs){let t=s+x;c+=Math.abs(s)>=Math.abs(x)?(s-t)+x:(x-t)+s;s=t}return s+c}
+function frontierModel(rows,L=200,U=1300,cap=.5,useGroups=true){
+ if(!Array.isArray(rows)||!rows.length||rows.length>20000||!(L>0&&U>L&&cap>=0&&cap<1)||rows.some(r=>r.length<2||!Number.isFinite(r[0])||!Number.isFinite(r[1])||r[0]<0))throw Error("Need 1–20,000 finite paired rows, nonnegative GHI, valid gate and cap.");
+ const nom=rows.map(r=>r[0]>=L&&r[0]<U),K=nom.filter(Boolean).length;if(!K)throw Error("No nominally admitted records.");
+ const nominal=fsum(rows.filter((_,i)=>nom[i]).map(r=>r[1]))/K,s=Math.sign(nominal);
+ const a=rows.map((r,i)=>({i,nom:nom[i],a:r[0]?(L-r[0])/r[0]:Infinity,b:r[0]?(U-r[0])/r[0]:Infinity,w:s*r[1],group:useGroups?String(r[2]??"all"):"all"}));
+ const base=fsum(a.filter(r=>r.nom).map(r=>r.w)),es=[...new Set([0,cap,...a.flatMap(r=>[Math.abs(r.a),Math.abs(r.b)]).filter(v=>v<=cap)])].sort((a,b)=>a-b);
+ const cache=new Map();
+ function profile(e,right=false){
+  if(e<0||e>cap||right&&e===cap)throw Error("Invalid evaluation error.");
+  const key=e+"|"+right;if(cache.has(key))return cache.get(key);
+  const groups=new Map();
+  for(const r of a){if(!Number.isFinite(r.a))continue;let M=(right?-e>r.a:-e>=r.a)&&e<r.b,V=e>=r.a&&(right?-e<=r.b:-e<r.b);if(r.nom&&!M||!r.nom&&V){if(!groups.has(r.group))groups.set(r.group,[[],[]]);groups.get(r.group)[r.nom?0:1].push(r)}}
+  let swaps=[];
+  for(const [R,A] of groups.values()){R.sort((a,b)=>b.w-a.w||a.i-b.i);A.sort((a,b)=>a.w-b.w||a.i-b.i);for(let j=0;j<Math.min(R.length,A.length);j++){let gain=R[j].w-A[j].w;if(gain>0)swaps.push({r:R[j],a:A[j],gain})}}
+  swaps.sort((a,b)=>b.gain-a.gain);
+  function loss(B,t=0){if(!Number.isInteger(B)||B<0||t<0)throw Error("Invalid budget or target.");let values=[base,-t*K];for(let j=0;j<Math.min(B,swaps.length);j++)values.push(-swaps[j].r.w,swaps[j].a.w);return fsum(values)}
+  function first(t=0){if(loss(0,t)<=0)return 0;if(loss(swaps.length,t)>0)return null;let lo=1,hi=swaps.length;while(lo<hi){let m=(lo+hi)>>1;if(loss(m,t)<=0)hi=m;else lo=m+1}return lo}
+  function witness(B,t=0){const ss=swaps.slice(0,B);return {swaps:ss.length,changedIndicators:2*ss.length,margin:loss(B,t)/K,remove:ss.map(x=>x.r.i),add:ss.map(x=>x.a.i)}}
+  const p={loss,first,witness};cache.set(key,p);return p;
+ }
+ function inverse(B,t=0){
+  const bad=i=>profile(es[i],i<es.length-1).loss(B,t)<=0;
+  if(!bad(es.length-1))return {radius:null,attained:null,witnessError:cap,...profile(cap).witness(B,t)};
+  let lo=0,hi=es.length-1;while(lo<hi){let m=(lo+hi)>>1;if(bad(m))hi=m;else lo=m+1}
+  const r=es[lo],at=profile(r).loss(B,t)<=0,e=at?r:r+(es[lo+1]-r)/2,w=profile(e).witness(B,t);
+  if(w.margin>0)throw Error("Numerical endpoint ambiguity; increase precision offline.");
+  return {radius:r,attained:at,witnessError:e,...w}
+ }
+ return {K,nominal,profile,inverse,cap};
+}
+
+
+let lastFront=null;
+function readFront(){return $("frontRows").value.trim().split(/\r?\n/).filter(x=>x.trim()).map(x=>{let r=x.split(",").map(v=>v.trim());if(r.length<2||!r[0]||!r[1])throw Error("Expected GHI, contrast, optional group.");return [Number(r[0]),Number(r[1]),r[2]||"all"]})}
+function drawFront(q){let c=$("frontPlot"),g=c.getContext("2d"),W=c.width,H=c.height,A=74,B=W-204,C=34,D=H-64;g.clearRect(0,0,W,H);g.fillStyle="#fff";g.fillRect(0,0,W,H);g.font="15px system-ui";g.fillStyle="#263b45";g.strokeStyle="#b7c5c9";for(let k=0;k<=5;k++){let y=D-(D-C)*k/5;g.beginPath();g.moveTo(A,y);g.lineTo(B,y);g.stroke();g.fillText((q.cap*100*k/5).toFixed(1),12,y+5)}for(let k=0;k<=5;k++){let x=A+(B-A)*k/5;g.fillText(String(Math.round(q.K*k/5)),x-10,D+24)}g.fillText("Maximum swaps", (A+B)/2-55,H-15);g.save();g.translate(16,(C+D)/2+45);g.rotate(-Math.PI/2);g.fillText("First-loss error (%)",0,0);g.restore();
+ let colors=["#126860","#b05024"];q.models.forEach((m,i)=>{g.fillStyle=colors[i];g.strokeStyle=colors[i];g.lineWidth=2;g.fillText(m.group,B+14,30+i*24);for(let v of m.curve){let x=A+(B-A)*v.budget/q.K,y=v.radius===null?C:D-(D-C)*v.radius/q.cap;g.beginPath();if(v.radius===null){g.moveTo(x,y-5);g.lineTo(x-4,y+4);g.lineTo(x+4,y+4);g.closePath();g.fill()}else{g.arc(x,y,4,0,2*Math.PI);if(v.attained)g.fill();else{g.fillStyle="#fff";g.fill();g.fillStyle=colors[i]}g.stroke()}}});
+}
+function runFront(){render("frontOut",()=>{lastFront=null;let rows=readFront(),L=Number($("frontL").value),U=Number($("frontU").value),cap=Number($("frontCap").value)/100,budget=Number($("frontBudget").value),fraction=Number($("frontTarget").value)/100;if(!(cap>0&&cap<1&&Number.isInteger(budget)&&budget>=0&&fraction>=0&&fraction<=1))throw Error("Invalid cap, budget or required share.");let models=[frontierModel(rows,L,U,cap,false),frontierModel(rows,L,U,cap,true)],K=models[0].K,target=Math.abs(models[0].nominal)*fraction;
+let bs=K<=100?Array.from({length:K+1},(_,i)=>i):[...new Set([0,...Array.from({length:21},(_,i)=>Math.floor(K*i/20)),Math.min(K,budget)])].sort((a,b)=>a-b);
+let result={K,nominal:models[0].nominal,target,cap,budget,models:models.map((m,i)=>({group:i?"Group-preserving":"Global",minSwapsAtCap:m.profile(cap).first(target),certificate:m.inverse(budget,target),curve:bs.map(b=>({budget:b,...m.inverse(b,target)}))}))};lastFront=result;drawFront(result);
+return ["Nominal: "+fmt(result.nominal)+" pp; K = "+K,"Required oriented advantage: "+fmt(target)+" pp",...result.models.map(m=>m.group+": "+(m.certificate.radius===null?"No loss through cap":fmt(m.certificate.radius*100)+"% "+(m.certificate.attained?"attained":"open"))+"; min swaps at cap: "+(m.minSwapsAtCap??"no loss")+"; witness swaps: "+m.certificate.swaps+"; margin above target: "+fmt(m.certificate.margin)+" pp")].join("\n")})}
+function saveFront(){if(!lastFront){runFront();if(!lastFront)return}let u=URL.createObjectURL(new Blob([JSON.stringify(lastFront,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="robustness_frontier.json";a.click();URL.revokeObjectURL(u)}
+if(typeof document!=="undefined"){$("frontBtn").onclick=runFront;$("frontSave").onclick=saveFront;runFront()}
+</script></html>
