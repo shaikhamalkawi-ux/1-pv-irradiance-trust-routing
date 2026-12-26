@@ -4,6 +4,8 @@
 
 Domain-neutral measured gate, paired contrast, fixed groups, error and swap budget. CSV interface with arbitrary units, four original synthetic use cases, local calculator and JSON export. [Aggregate results](threshold-frontier/v1.0.0/results_summary.json) · [Reproducibility and access](threshold-frontier/v1.0.0/REPRODUCIBILITY.md) · [Independent benchmark](threshold-frontier/v1.0.0/benchmark_verification.json) · [CITATION.cff](threshold-frontier/v1.0.0/CITATION.cff). No restricted raw or derived observations, no private manuscript; complete historical reproduction requires authorised source access.
 
+**Download the exact public-only ZIP:** [TDRF v1.0.0 archive](https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/blob/bebfd145c3706ad6fb83fba13eaaccddb87f449a/threshold-frontier/releases/Threshold_Decision_Robustness_Frontier_v1.0.0.zip) (SHA-256 `4c01e978fae7e9e90fe63909ede80b765a0c3af0cfc03f51721b78921b78f51e`). Version DOI `10.5281/zenodo.25670493` is reserved in the Zenodo draft; it is not registered until publication. Until then, use the frozen GitHub source citation.
+
 ---
 
 # PV sensor alerts | Equal-budget audit
