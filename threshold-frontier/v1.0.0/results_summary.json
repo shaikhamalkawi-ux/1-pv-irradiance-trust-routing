@@ -1,0 +1,39 @@
+{
+  "research_version": "R10",
+  "release": "1.0.0",
+  "data_access": "Non-disclosive aggregate counts only; no field records or restricted per-case values/witnesses.",
+  "new_R10_settings": 200,
+  "error_profiles": 1600,
+  "inverse_certificates": 1000,
+  "censored_through_error_cap_50_percent": 965,
+  "finite": 35,
+  "finite_global_count": 19,
+  "finite_group_preserving": 16,
+  "finite_global_became_censored_with_fixed_group_counts": 3,
+  "group_restriction_improved_unrestricted_minimum_pair_gate_cases": {
+    "count": 35,
+    "out_of": 50
+  },
+  "full_integer_budget_points": 360,
+  "full_integer_budget_finite": 341,
+  "full_integer_budget_censored": 19,
+  "previous_radius_reconciliation": {
+    "matched": 60,
+    "tested": 60
+  },
+  "new_rational_checks": {
+    "objective": 36768,
+    "minimum_swaps": 10368,
+    "inverse_endpoint": 3336,
+    "total": 50472
+  },
+  "independent_milp": {
+    "passed": 160,
+    "total": 160
+  },
+  "javascript": {
+    "passed": 1020,
+    "total": 1020
+  },
+  "note": "These settings and curves overlap and are nested; counts are not independent trials or a probability. Full-integer analysis overlaps the scenario sample. No historical field experiment was rerun for this software release."
+}
