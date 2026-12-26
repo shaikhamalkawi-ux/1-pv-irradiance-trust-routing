@@ -7,7 +7,6 @@ authors:
     given-names: Ghassan
     orcid: "https://orcid.org/0000-0002-5320-7561"
 version: "1.0.0"
-doi: "10.5281/zenodo.25670493"
 date-released: 2026-12-27
 license: CC0-1.0
 repository-code: "https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/main/threshold-frontier/v1.0.0"

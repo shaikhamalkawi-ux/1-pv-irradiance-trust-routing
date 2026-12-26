@@ -1,10 +1,10 @@
 # Threshold Decision Robustness Frontier (TDRF) — v1.0.0
 
-**Current version · R10 research software** — [Multi-domain calculator (Ghassan Malkawi)](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/frontier.html) · [Versioned source and citation](threshold-frontier/v1.0.0/) · [Frozen source snapshot](https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/f9e036dc8df9685a5525de028d9cc080478a5e53/threshold-frontier/v1.0.0/) · [PV companion R10](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r10.html).
+**Current version · R10 research software** — [Multi-domain calculator (Ghassan Malkawi)](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/frontier.html) · [Versioned source and citation](threshold-frontier/v1.0.0/) · [PV companion R10](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r10.html).
 
 Domain-neutral measured gate, paired contrast, fixed groups, error and swap budget. CSV interface with arbitrary units, four original synthetic use cases, local calculator and JSON export. [Aggregate results](threshold-frontier/v1.0.0/results_summary.json) · [Reproducibility and access](threshold-frontier/v1.0.0/REPRODUCIBILITY.md) · [Independent benchmark](threshold-frontier/v1.0.0/benchmark_verification.json) · [CITATION.cff](threshold-frontier/v1.0.0/CITATION.cff). No restricted raw or derived observations, no private manuscript; complete historical reproduction requires authorised source access.
 
-**Download the exact public-only ZIP:** [TDRF v1.0.0 archive](https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/blob/bebfd145c3706ad6fb83fba13eaaccddb87f449a/threshold-frontier/releases/Threshold_Decision_Robustness_Frontier_v1.0.0.zip) (SHA-256 `4c01e978fae7e9e90fe63909ede80b765a0c3af0cfc03f51721b78921b78f51e`). Version DOI `10.5281/zenodo.25670493` is reserved in the Zenodo draft; it is not registered until publication. Until then, use the frozen GitHub source citation.
+**Download the exact public-only ZIP:** [TDRF v1.0.0 GitHub archive](threshold-frontier/releases/Threshold_Decision_Robustness_Frontier_v1.0.0_GitHub.zip) (SHA-256 `f53e72013ad0db235f0a3591a6bbe0b4bf8aeae2ecd1a898d18add6b1e281961`). Cite this GitHub software version; archival DOI publication is deferred until conference acceptance.
 
 ---
 

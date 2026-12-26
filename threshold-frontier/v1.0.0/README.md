@@ -50,6 +50,6 @@ The Python historical core's `margin_pp` is 100 times its input-unit margin; the
 - [Public aggregate summary](results_summary.json) records verified R10 counts. It contains no telemetry, row identifiers, restricted derived records, owner-controlled metadata, or per-case restricted witnesses.
 - [Reproduction guide](REPRODUCIBILITY.md) distinguishes synthetic reproduction, public-source provenance, and authorised historical replication.
 - [Benchmark verification](benchmark_verification.json) documents a new software regression only; no large field experiment was re-run.
-- Version-specific [CITATION.cff](CITATION.cff) provides software citation metadata. Version DOI reserved by Zenodo for this software release: https://doi.org/10.5281/zenodo.25670493. It becomes registered on publication of the Zenodo record. This DOI is for software, not the conference manuscript.
+- Version-specific [CITATION.cff](CITATION.cff) provides software citation metadata. Cite the versioned GitHub source until a permanent archival DOI becomes available after conference acceptance.
 
 License: CC0 1.0 Universal for the original generic software and synthetic fixtures only. No permissions or redistribution rights are granted for third-party data.
