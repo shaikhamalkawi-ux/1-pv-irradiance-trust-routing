@@ -1,0 +1,12 @@
+{
+  "title": "Threshold Decision Robustness Frontier (TDRF), v1.0.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-27",
+  "version": "1.0.0",
+  "creators": [{"name": "Malkawi, Ghassan", "orcid": "0000-0002-5320-7561", "affiliation": "Higher Colleges of Technology, United Arab Emirates"}],
+  "description": "Domain-neutral exact-in-real-arithmetic error–swap frontier under positive half-open measurement gates, fixed sample size and optional fixed group quotas. Contains original generic software, original synthetic examples and benchmark vectors, reproduction documentation and non-disclosive aggregate result counts. No restricted raw or derived records, no private manuscript. Not a clinical decision tool, sensor calibration or probability statement.",
+  "keywords": ["robustness frontier", "threshold decision", "measurement uncertainty", "paired observations", "fixed group quotas"],
+  "access_right": "open",
+  "license": "cc-zero",
+  "related_identifiers": [{"identifier": "https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing", "relation": "isSupplementTo", "scheme": "url", "resource_type": "software"}]
+}
