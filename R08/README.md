@@ -1,0 +1,17 @@
+# Measurement-Conditioned Decision Audits for Photovoltaics: Inspection Queues and Exact Rank Bounds
+
+This generic reproducibility note accompanies the existing R07 public implementation. It contains mathematical descriptions and synthetic examples only: **no Qatar, DKASC, private field observations, derived private tables, manuscript, or private witnesses.** The numerical scenario inputs are not metrological calibration claims.
+
+## Methods and assumptions
+
+1. Review queues: for each minute with eligible seconds, compute the mean of absolute signed closure residuals and the absolute mean signed closure residual on exactly the same seconds. Triangle inequality orders the two scores for one minute, not across minutes. Select identical-size top-k queues using a shared stable chronological tie order; replaced slots are k minus the intersection count, divided by k when k > 0. Sum counts and budgets before computing pooled turnover.
+2. Support uncertainty: for nonnegative irradiance g and declared relative error e, a row is mandatory if its entire closed reading interval lies in the half-open gate [l,u), possible if its interval intersects that gate, and optional if possible but not mandatory. Other filters and paired power observations stay fixed. Under separate optional membership and fixed K, sum mandatory contrasts and the smallest/largest K-|M| optional contrasts, then divide by K. The exchange argument proves attained minima/maxima; tied values can use either index. Enumerating all feasible nonempty counts using prefix sums gives the variable-count extrema.
+3. A shared gain at fixed offset admits a positive-reading row on a half-open gain interval. Initialize at the lower scenario endpoint, sort the starts and ends in the allowed range, apply tied events together, and evaluate each nonempty resulting support. At g=0 admission is decided by offset alone. This is exact in real arithmetic; finite-precision boundary evaluation needs care.
+4. For candidate c and each rival j, the same binary optional-member vector must satisfy cardinality and nonnegative sums of all c-minus-j margins. Solver infeasibility must be distinguished from unresolved status. For a feasible witness, check counts and every rival margin directly. Independently attainable pairwise margins need not coexist (synthetic margins (1,-2), (-2,1), one optional slot).
+5. A guaranteed sign needs a strictly positive lower or strictly negative upper bound. An envelope enclosing zero is not a confidence interval and does not imply every interior value is attainable. Independent variable-count membership contains shared-gain supports only under the same zero-offset relative-error assumptions. A fixed-count envelope is a different restriction.
+
+## Code and executable examples
+
+The previously released generic implementation and synthetic tests are in [R07](../R07/README.md); no numerical algorithm has been changed in this editorial release. Use the local-input calculator at [docs/r08.html](../docs/r08.html) with its synthetic examples or authorized user-entered data. Inputs stay on the device. The application is a decision audit, not a fault classifier, and does not calibrate any physical sensor.
+
+No restricted field data or derived outcomes are distributed. Source-specific reproduction is subject to the data owner's authorization. Existing references and the source archive remain with the research team.
