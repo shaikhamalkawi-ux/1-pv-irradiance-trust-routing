@@ -1,3 +1,11 @@
+# Threshold Decision Robustness Frontier (TDRF) — v1.0.0
+
+**Current version · R10 research software** — [Multi-domain calculator (Ghassan Malkawi)](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/frontier.html) · [Versioned source and citation](threshold-frontier/v1.0.0/) · [Frozen source snapshot](https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/f9e036dc8df9685a5525de028d9cc080478a5e53/threshold-frontier/v1.0.0/) · [PV companion R10](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r10.html).
+
+Domain-neutral measured gate, paired contrast, fixed groups, error and swap budget. CSV interface with arbitrary units, four original synthetic use cases, local calculator and JSON export. [Aggregate results](threshold-frontier/v1.0.0/results_summary.json) · [Reproducibility and access](threshold-frontier/v1.0.0/REPRODUCIBILITY.md) · [Independent benchmark](threshold-frontier/v1.0.0/benchmark_verification.json) · [CITATION.cff](threshold-frontier/v1.0.0/CITATION.cff). No restricted raw or derived observations, no private manuscript; complete historical reproduction requires authorised source access.
+
+---
+
 # PV sensor alerts | Equal-budget audit
 
 **R07** · [Measurement-support decision audit (Ghassan Malkawi)](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r07.html) · [Generic code and synthetic tests](R07/). New fixed-cardinality support certificate, shared-gain sweep, joint candidate feasibility and equal-budget review comparison. No restricted records or private field results are published.
