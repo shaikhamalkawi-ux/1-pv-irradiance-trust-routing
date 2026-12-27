@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this versioned research software; cite the associated research article separately when published."
+title: "Threshold Decision Robustness Frontier (TDRF)"
+type: software
+authors:
+  - family-names: Malkawi
+    given-names: Ghassan
+    orcid: "https://orcid.org/0000-0002-5320-7561"
+version: "1.0.1"
+date-released: 2026-12-27
+license: CC0-1.0
+repository-code: "https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/main/threshold-frontier/v1.0.1"
+url: "https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/frontier.html"
+keywords:
+  - robustness frontier
+  - threshold-gated decision
+  - measurement uncertainty
+  - paired contrast
+  - membership swaps
+  - fixed group quotas
+abstract: "Domain-neutral software for an exact-in-real-arithmetic conditional first-loss error and swap-budget frontier under independent interval admission uncertainty and fixed group counts."

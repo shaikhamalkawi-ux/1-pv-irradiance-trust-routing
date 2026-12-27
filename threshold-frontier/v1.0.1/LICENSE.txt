@@ -1,0 +1,4 @@
+SPDX-License-Identifier: CC0-1.0
+Original software and original synthetic fixtures in this versioned package are dedicated to the public domain under CC0 1.0 Universal, to the extent permitted by law:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+This does not grant rights to third-party datasets, private archive records, publications or trademarks.

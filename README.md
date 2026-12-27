@@ -1,11 +1,12 @@
-# Threshold Decision Robustness Frontier (TDRF) — v1.0.0
+# Threshold Decision Robustness Frontier (TDRF) — v1.0.1
 
-**Current version · R10 research software** — [Multi-domain calculator (Ghassan Malkawi)](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/frontier.html) · [Versioned source and citation](threshold-frontier/v1.0.0/) · [PV companion R10](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r10.html).
+**R11 engineering revision** · [Open the simplified calculator (Ghassan Malkawi)](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/frontier.html) · [Versioned software and citation](threshold-frontier/v1.0.1/) · [PV-specific R10 companion](https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/r10.html).
 
-Domain-neutral measured gate, paired contrast, fixed groups, error and swap budget. CSV interface with arbitrary units, four original synthetic use cases, local calculator and JSON export. [Aggregate results](threshold-frontier/v1.0.0/results_summary.json) · [Reproducibility and access](threshold-frontier/v1.0.0/REPRODUCIBILITY.md) · [Independent benchmark](threshold-frontier/v1.0.0/benchmark_verification.json) · [CITATION.cff](threshold-frontier/v1.0.0/CITATION.cff). No restricted raw or derived observations, no private manuscript; complete historical reproduction requires authorised source access.
+Editable table, CSV import, plain-language protection status, real public-source case summaries and synthetic training examples. The mathematical core and prior field results are unchanged. [R11 UI checks](threshold-frontier/v1.0.1/ui_verification.json) · [Original R10 benchmark](threshold-frontier/v1.0.1/benchmark_verification.json) · [Data access](threshold-frontier/v1.0.1/REPRODUCIBILITY.md) · [Citation](threshold-frontier/v1.0.1/CITATION.cff). No restricted raw or derived observations or private manuscript are released.
 
-**Download the exact public-only ZIP:** [TDRF v1.0.0 GitHub archive](threshold-frontier/releases/Threshold_Decision_Robustness_Frontier_v1.0.0_GitHub.zip) (SHA-256 `f53e72013ad0db235f0a3591a6bbe0b4bf8aeae2ecd1a898d18add6b1e281961`). Cite this GitHub software version; archival DOI publication is deferred until conference acceptance.
+**Download original public-only ZIP:** [TDRF v1.0.1](threshold-frontier/releases/TDRF_v1.0.1_GitHub.zip) (SHA-256 `6187c368edb6cea29f5b51196175524a5a579c688ddbc8bbf7e5344ca7fffa93`). DOI publication is deferred until conference acceptance.
 
+Previous version: [R10/v1.0.0](threshold-frontier/v1.0.0/) · [Archive](threshold-frontier/releases/Threshold_Decision_Robustness_Frontier_v1.0.0_GitHub.zip).
 ---
 
 # PV sensor alerts | Equal-budget audit

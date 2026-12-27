@@ -1,0 +1,39 @@
+{
+  "test_environment": "Node VM with instrumented DOM",
+  "preset_table_csv_equivalence": [
+    {
+      "preset": "manufacturing",
+      "K": 5,
+      "table_csv_identical": true,
+      "global": 0.007751937984496124,
+      "group": 0.007751937984496124
+    },
+    {
+      "preset": "water_monitoring",
+      "K": 4,
+      "table_csv_identical": true,
+      "global": 0,
+      "group": 0.007751937984496124
+    },
+    {
+      "preset": "laboratory_quality",
+      "K": 5,
+      "table_csv_identical": true,
+      "global": 0,
+      "group": 0.052631578947368474
+    },
+    {
+      "preset": "photovoltaics",
+      "K": 5,
+      "table_csv_identical": true,
+      "global": 0.007751937984496124,
+      "group": 0.007751937984496124
+    }
+  ],
+  "manual_input": true,
+  "add_remove_clear": true,
+  "invalid_input": true,
+  "zero_budget": true,
+  "optional_export": true,
+  "chart_calls": 2368
+}
