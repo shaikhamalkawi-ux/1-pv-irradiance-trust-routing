@@ -4,7 +4,7 @@
 
 Editable table, CSV import, plain-language protection status, real public-source case summaries and synthetic training examples. The mathematical core and prior field results are unchanged. [R11 UI checks](threshold-frontier/v1.0.1/ui_verification.json) · [Original R10 benchmark](threshold-frontier/v1.0.1/benchmark_verification.json) · [Data access](threshold-frontier/v1.0.1/REPRODUCIBILITY.md) · [Citation](threshold-frontier/v1.0.1/CITATION.cff). No restricted raw or derived observations or private manuscript are released.
 
-**Download original public-only ZIP:** [TDRF v1.0.1](threshold-frontier/releases/TDRF_v1.0.1_GitHub.zip) (SHA-256 `6187c368edb6cea29f5b51196175524a5a579c688ddbc8bbf7e5344ca7fffa93`). DOI publication is deferred until conference acceptance.
+**Download original public-only ZIP:** [TDRF v1.0.1](threshold-frontier/releases/TDRF_v1.0.1_GitHub.zip) (SHA-256 `f6ab0f0f6fc14163b9c27c1a1399f93abf77e91840dbfbdd9f1cc27f13cdca6b`). DOI publication is deferred until conference acceptance.
 
 Previous version: [R10/v1.0.0](threshold-frontier/v1.0.0/) · [Archive](threshold-frontier/releases/Threshold_Decision_Robustness_Frontier_v1.0.0_GitHub.zip).
 ---
