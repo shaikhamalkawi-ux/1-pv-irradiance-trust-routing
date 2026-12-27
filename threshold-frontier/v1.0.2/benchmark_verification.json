@@ -1,0 +1,62 @@
+{
+  "seed": 7541026,
+  "rational_cases": 240,
+  "objective_checks": 36768,
+  "minimal_swap_checks": 10368,
+  "inverse_checks": 3336,
+  "endpoint_types": {
+    "attained": 897,
+    "open": 603,
+    "censored": 1836
+  },
+  "rational_seconds": 1.9579754449987377,
+  "milp_cases": 160,
+  "milp_matches": 160,
+  "max_diff": 0.0,
+  "greedy_median_ms": 0.09532300100545399,
+  "milp_median_ms": 1.9236964981246274,
+  "golden_cases": 340,
+  "golden_byte_identical": true,
+  "javascript_golden_checks": 1020,
+  "historical_field_rerun": false,
+  "python_unit_test_groups": 5,
+  "new_ui_presets": 4,
+  "cross_language_preset_certificates_matched": 8,
+  "app_logic": {
+    "preset_checks": 4,
+    "zero_budget": true,
+    "invalid_input_rejected": true,
+    "certificate_export": true,
+    "chart_calls": 875,
+    "results": [
+      {
+        "preset": "manufacturing",
+        "K": 5,
+        "global": 0.007751937984496124,
+        "group": 0.007751937984496124,
+        "unit": "score points"
+      },
+      {
+        "preset": "water_monitoring",
+        "K": 4,
+        "global": 0,
+        "group": 0.007751937984496124,
+        "unit": "score points"
+      },
+      {
+        "preset": "laboratory_quality",
+        "K": 5,
+        "global": 0,
+        "group": 0.052631578947368474,
+        "unit": "quality score"
+      },
+      {
+        "preset": "photovoltaics",
+        "K": 5,
+        "global": 0.007751937984496124,
+        "group": 0.007751937984496124,
+        "unit": "percentage points"
+      }
+    ]
+  }
+}

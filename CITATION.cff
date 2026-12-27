@@ -6,10 +6,10 @@ authors:
   - family-names: Malkawi
     given-names: Ghassan
     orcid: "https://orcid.org/0000-0002-5320-7561"
-version: "1.0.1"
+version: "1.0.2"
 date-released: 2026-12-27
 license: CC0-1.0
-repository-code: "https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/main/threshold-frontier/v1.0.1"
+repository-code: "https://github.com/shaikhamalkawi-ux/1-pv-irradiance-trust-routing/tree/main/threshold-frontier/v1.0.2"
 url: "https://shaikhamalkawi-ux.github.io/1-pv-irradiance-trust-routing/frontier.html"
 keywords:
   - robustness frontier
